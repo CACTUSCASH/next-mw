@@ -1,0 +1,30 @@
+{
+  "name": "next-mw",
+  "version": "0.1.0",
+  "description": "Ten production-ready Next.js middlewares in one package. Rate limit, CSRF, CORS, security headers, request logging, feature flags, A/B testing, auth guard, IP allowlist, geo blocking. Compose them. Zero deps beyond next/server.",
+  "keywords": ["nextjs", "middleware", "rate-limit", "csrf", "cors", "security", "feature-flags", "ab-testing"],
+  "author": "Sa'ood Williams",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/CACTUSCASH/next-mw.git" },
+  "homepage": "https://github.com/CACTUSCASH/next-mw",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.mjs", "require": "./dist/index.cjs" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": { "next": ">=13.0.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "next": "14.2.30",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0"
+  },
+  "sideEffects": false
+}
